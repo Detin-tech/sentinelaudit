@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  sentinelaudit:
+    build: .
+    container_name: sentinelaudit
+    volumes:
+      - ./reports:/app/reports
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=http://localhost:11434
+    command: ["python", "./src/main.py", "--help"]
+    
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ./ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    
+volumes:
+  ollama:
+  reports:
+  data:

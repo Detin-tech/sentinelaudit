@@ -1,0 +1,34 @@
+# SentinelAudit Configuration Example
+# Copy this file to config.yaml and modify as needed
+
+# LLM Settings
+llm:
+  provider: "ollama"  # or "openai"
+  model: "llama2"     # or "gpt-4"
+  temperature: 0.7
+  max_tokens: 2048
+
+# Scanner Settings
+scanner:
+  timeout: 300  # seconds
+  nmap_args: "-sV -sC"  # Basic service detection and default scripts
+  nikto_args: "-Plugins \"robots,dirs\""  # Default plugins
+
+# Report Settings
+report:
+  format: ["md", "pdf"]
+  include_compliance: true
+  compliance_standards:
+    - "OWASP"
+    - "NIST"
+    - "CIS"
+
+# Output Settings
+output:
+  directory: "./reports"
+  filename_prefix: "sentinelaudit_"
+
+# Database Settings
+database:
+  type: "sqlite"  # or "json"
+  path: "./data/findings.db"  # or "./data/findings.json"
